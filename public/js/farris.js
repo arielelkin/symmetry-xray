@@ -24,8 +24,8 @@ export const FIELD_STUDIES = {
     description: "A Type 3 field with extra mirrors inside bands half the usual width. The smaller mirrors are local, not new wallpaper mirrors."
   },
   "nested-quarter": {
-    label: "Quarter-width mirrors",
-    description: "A Type 3 field with extra mirrors inside bands one quarter of the usual width. This bounded example does not imply a final nesting depth."
+    label: "Quarter-width extension",
+    description: "A derived Type 3 extension with mirrors inside quarter-width bands. It applies Farris’s finer-frequency idea at a new scale instead of retaining the half-width mirrors."
   }
 };
 
@@ -111,12 +111,15 @@ export function makeFarrisTerms(type, swapped = false, study = "standard") {
   return terms;
 }
 
-export function studyTransform(study, point, swapped = false) {
+export function studySpans(study) {
+  if (study === "reversal") return [.5];
+  if (study === "nested-half") return [.25, .75];
+  if (study === "nested-quarter") return [.125, .375, .625, .875];
+  return [];
+}
+
+export function studyTransform(study, point, swapped = false, span = studySpans(study)[0]) {
   const [u, v] = point;
-  let span;
-  if (study === "reversal") span = .5;
-  if (study === "nested-half") span = .25;
-  if (study === "nested-quarter") span = .125;
   if (!span) return [u, v];
   return swapped ? [u, span - v] : [span - u, v];
 }

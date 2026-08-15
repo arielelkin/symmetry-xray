@@ -283,7 +283,7 @@
 
 .derivation-steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   min-width: 0;
   padding: 20px;
   border-right: 1px solid var(--ink);

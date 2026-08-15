@@ -28,7 +28,7 @@
         <p class="eyebrow"><a href="https://archive.bridgesmathart.org/2024/bridges2024-211.html" target="_blank" rel="noopener noreferrer">Rachel Quinlan · Bridges 2024</a> · <a href="https://archive.bridgesmathart.org/2026/bridges2026-309.html" target="_blank" rel="noopener noreferrer">Frank Farris · Bridges 2026</a></p>
         <h1>Symmetry <em>X-ray</em></h1>
       </div>
-      <p class="lede">Quinlan’s classification reveals six hidden band symmetries. Farris’s paper shows how folded waves can generate them.</p>
+      <p class="lede">Quinlan’s classification reveals six hidden band-symmetry subtypes. Farris’s paper shows how folded waves can generate them.</p>
     </header>
 
     <section class="source-panel" aria-labelledby="source-title">
@@ -70,27 +70,28 @@
           <p class="step">BUILD THE FIELD</p>
           <h2 id="farris-lab-title">Farris laboratory</h2>
         </div>
-        <p>Each field adds folded horizontal and vertical waves. Allowed rhythms force the selected band behaviour; wave strengths change appearance.</p>
+        <p>The construction recipe follows Farris’s reasoning: preserve the complete wallpaper first, then restrict wave rhythms to force a local band behaviour.</p>
       </div>
 
       <div class="study-picker" role="group" aria-label="Field study">
         <button class="study active" type="button" data-study="standard" aria-pressed="true">Six-type field</button>
         <button class="study" type="button" data-study="reversal" aria-pressed="false">Colour reversal</button>
         <button class="study" type="button" data-study="nested-half" aria-pressed="false">Half-width mirrors</button>
-        <button class="study" type="button" data-study="nested-quarter" aria-pressed="false">Quarter-width mirrors</button>
+        <button class="study" type="button" data-study="nested-quarter" aria-pressed="false">Quarter-width extension</button>
       </div>
 
       <div class="lab-body">
         <div class="derivation-steps" aria-label="Construction stages">
           <article><span>1</span><strong>Fold</strong><p>Mirror each repeating wave into half its interval.</p></article>
-          <article><span>2</span><strong>Filter</strong><p id="rhythm-description"></p></article>
-          <article><span>3</span><strong>Combine</strong><p>Add permitted wave pairs one at a time.</p></article>
-          <article><span>4</span><strong>Colour</strong><p id="colour-description"></p></article>
+          <article><span>2</span><strong>Preserve wallpaper</strong><p>Pair wave shapes and odd-or-even counts so the complete pattern keeps its half-turn.</p></article>
+          <article><span>3</span><strong>Filter bands</strong><p id="rhythm-description"></p></article>
+          <article><span>4</span><strong>Combine</strong><p>Add permitted wave pairs one at a time.</p></article>
+          <article><span>5</span><strong>Colour</strong><p id="colour-description"></p></article>
         </div>
 
         <div class="wave-builder">
           <div class="wave-control">
-            <label for="term-count">Waves combined <output id="term-count-value" for="term-count"></output></label>
+            <label for="term-count">Wave pairs combined <output id="term-count-value" for="term-count"></output></label>
             <input id="term-count" type="range" min="1" max="10" value="10" step="1">
             <p id="study-description"></p>
           </div>

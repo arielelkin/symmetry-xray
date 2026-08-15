@@ -101,9 +101,11 @@ Special wave strengths can accidentally produce additional matches.
 
 ## Farris laboratory
 
-Field mode includes a laboratory that exposes the construction in four stages.
+Field mode includes a laboratory that exposes the construction in five stages.
 
-It first identifies the folded waves, then explains the rhythm filter used by the selected subtype.
+It first identifies the folded waves and the restrictions preserving the complete wallpaper.
+
+It then explains the finer rhythm filter used by the selected subtype.
 
 A slider combines the permitted wave pairs one at a time.
 
@@ -127,9 +129,17 @@ The demo does not attempt to classify every possible colour-reversing subtype.
 
 Two Type 3 studies create direct mirrors inside bands half and one quarter of the usual width.
 
+They demonstrate alternative finer scales, not cumulative levels.
+
+The half-width construction follows Farris's printed restriction and Figure 6.
+
+The quarter-width construction is a tested extrapolation of that restriction to the next scale.
+
+It does not retain the half-width mirrors.
+
 Dashed red lines mark the smaller local mirrors without presenting them as complete-wallpaper mirrors.
 
-The two scales demonstrate Farris's open-ended nesting phenomenon without suggesting a final depth.
+The two scales demonstrate Farris's open-ended finer-symmetry phenomenon without claiming a complete classification.
 
 ### Direct study links
 
@@ -138,7 +148,7 @@ Field studies can be opened directly with query parameters.
 - `?method=farris&type=4` opens the ordinary Type 4 field.
 - `?study=reversal` opens colour reversal.
 - `?study=nested-half` opens half-width mirrors.
-- `?study=nested-quarter` opens quarter-width mirrors.
+- `?study=nested-quarter` opens the quarter-width extension.
 
 ## Papers and scope
 

@@ -18,6 +18,7 @@ import {
   modulatedFarrisAmount,
   sampleFarrisBasis,
   sampleFarrisField,
+  studySpans,
   studyTransform,
   termFollowsFarrisRecipe,
   termFollowsStudy
@@ -168,24 +169,64 @@ for (const study of ["reversal", "nested-half", "nested-quarter"]) {
       );
     }
 
-    const span = study === "reversal" ? .5 : study === "nested-half" ? .25 : .125;
-    let matchingDifference = 0;
-    let reversingDifference = 0;
-    for (let index = 0; index < 60; index++) {
-      const across = .005 + (span - .01) * index / 59;
-      const along = .037 + index * .029;
-      const point = swapped ? [along, across] : [across, along];
-      const transformed = studyTransform(study, point, swapped);
-      const first = sampleFarrisField(terms, point[0], point[1]);
-      const second = sampleFarrisField(terms, transformed[0], transformed[1]);
-      matchingDifference = Math.max(matchingDifference, Math.abs(first - second));
-      reversingDifference = Math.max(reversingDifference, Math.abs(first + second));
+    const spans = studySpans(study);
+    const bandWidth = study === "reversal" ? .5 : study === "nested-half" ? .25 : .125;
+    assert.equal(
+      spans.length,
+      study === "reversal" ? 1 : study === "nested-half" ? 2 : 4,
+      `${study} exposes every displayed axis`
+    );
+    for (const [axisIndex, span] of spans.entries()) {
+      const lower = axisIndex * bandWidth;
+      const upper = lower + bandWidth;
+      let matchingDifference = 0;
+      let reversingDifference = 0;
+      let outsideDifference = 0;
+      for (let index = 0; index < 60; index++) {
+        const across = lower + .005 + (bandWidth - .01) * index / 59;
+        const along = .037 + index * .029;
+        const point = swapped ? [along, across] : [across, along];
+        const transformed = studyTransform(study, point, swapped, span);
+        const first = sampleFarrisField(terms, point[0], point[1]);
+        const second = sampleFarrisField(terms, transformed[0], transformed[1]);
+        matchingDifference = Math.max(matchingDifference, Math.abs(first - second));
+        reversingDifference = Math.max(reversingDifference, Math.abs(first + second));
+      }
+      if (study === "reversal") {
+        assert.ok(reversingDifference < tolerance, "colour reversal negates the field");
+        assert.ok(matchingDifference > separation, "colour reversal is not an ordinary mirror");
+      } else {
+        for (let index = 0; index < 120; index++) {
+          const outsideAcross = -.95 + index * .025;
+          if (outsideAcross >= lower && outsideAcross <= upper) continue;
+          const along = .037 + index * .019;
+          const outsidePoint = swapped ? [along, outsideAcross] : [outsideAcross, along];
+          const outsideTransformed = studyTransform(study, outsidePoint, swapped, span);
+          outsideDifference = Math.max(
+            outsideDifference,
+            fieldDifference(terms, outsidePoint, outsideTransformed)
+          );
+        }
+        assert.ok(matchingDifference < tolerance, `${study} preserves displayed axis ${axisIndex + 1}`);
+        assert.ok(outsideDifference > separation, `${study} axis ${axisIndex + 1} remains local`);
+      }
     }
-    if (study === "reversal") {
-      assert.ok(reversingDifference < tolerance, "colour reversal negates the field");
-      assert.ok(matchingDifference > separation, "colour reversal is not an ordinary mirror");
-    } else {
-      assert.ok(matchingDifference < tolerance, `${study} preserves its smaller mirror`);
+    if (study === "nested-quarter") {
+      let coarserDifference = 0;
+      for (let index = 0; index < 60; index++) {
+        const across = .005 + .24 * index / 59;
+        const along = .037 + index * .029;
+        const point = swapped ? [along, across] : [across, along];
+        const transformed = studyTransform("nested-half", point, swapped);
+        coarserDifference = Math.max(
+          coarserDifference,
+          fieldDifference(terms, point, transformed)
+        );
+      }
+      assert.ok(
+        coarserDifference > separation,
+        "quarter-width extension is an alternative scale, not a cumulative nesting level"
+      );
     }
   }
 }

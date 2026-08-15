@@ -2,7 +2,7 @@ import { SAMPLE_IMAGES, TYPES } from "./catalog.js";
 import { bandsForType, explanationsForType } from "./symmetry.js";
 import { decodeImage } from "./source-image.js";
 import { createPatternRenderer } from "./renderer.js";
-import { FIELD_STUDIES, makeFarrisTerms } from "./farris.js";
+import { FIELD_STUDIES, makeFarrisTerms, studySpans } from "./farris.js";
 
 export function initApp() {
   const $ = selector => document.querySelector(selector);
@@ -108,11 +108,7 @@ export function initApp() {
     label.classList.remove("visible");
     if (state.method !== "farris" || state.study === "standard") return;
 
-    const positions = state.study === "reversal"
-      ? [31.25]
-      : state.study === "nested-half"
-        ? [28.125, 34.375]
-        : [26.5625, 29.6875, 32.8125, 35.9375];
+    const positions = studySpans(state.study).map(span => 25 + span * 12.5);
     const orientation = state.swapped ? "horizontal" : "vertical";
     for (const position of positions) {
       const line = document.createElement("span");

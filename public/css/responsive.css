@@ -85,7 +85,8 @@
   }
 
   .study:nth-child(3),
-  .derivation-steps article:nth-child(3) {
+  .derivation-steps article:nth-child(3),
+  .derivation-steps article:nth-child(5) {
     border-left: 0;
   }
 
