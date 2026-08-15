@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201e1a">
+  <meta name="description" content="Compare six hidden band symmetries in repeating patterns through images and Frank Farris’s folded-wave method.">
+  <meta name="author" content="Ariel Elkin">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Symmetry X-ray">
+  <meta property="og:description" content="Reveal six hidden band behaviours inside repeating patterns.">
+  <meta name="twitter:card" content="summary">
+  <title>Symmetry X-ray</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main>
+    <noscript>
+      <p>Symmetry X-ray needs JavaScript because it constructs and redraws every repeating pattern in your browser.</p>
+    </noscript>
+
+    <header class="masthead">
+      <div>
+        <p class="eyebrow"><a href="https://archive.bridgesmathart.org/2024/bridges2024-211.html" target="_blank" rel="noopener noreferrer">Rachel Quinlan · Bridges 2024</a> · <a href="https://archive.bridgesmathart.org/2026/bridges2026-309.html" target="_blank" rel="noopener noreferrer">Frank Farris · Bridges 2026</a></p>
+        <h1>Symmetry <em>X-ray</em></h1>
+      </div>
+      <p class="lede">Quinlan’s classification reveals six hidden band symmetries. Farris’s paper shows how folded waves can generate them.</p>
+    </header>
+
+    <section class="source-panel" aria-labelledby="source-title">
+      <div class="source-intro">
+        <p class="step">START WITH AN IMAGE</p>
+        <h2 id="source-title">Choose visible material</h2>
+        <p>Use a sample or upload your own image. Every construction begins with the same crop.</p>
+        <button id="upload-trigger" class="upload-button" type="button">Upload image</button>
+        <input id="image-upload" class="visually-hidden" type="file" accept="image/*" tabindex="-1">
+        <p id="status-message" class="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="source-workspace">
+        <div class="samples" id="sample-images" aria-label="Sample images"></div>
+
+        <div class="crop-controls">
+          <p>Current image: <strong id="source-name">Loading</strong></p>
+          <label>Zoom <output id="zoom-value" for="zoom">1.00×</output><input id="zoom" type="range" min="1" max="4" value="1" step="0.01"></label>
+          <label>Move sideways <output id="offset-x-value" for="offset-x">Centre</output><input id="offset-x" type="range" min="-1" max="1" value="0" step="0.01"></label>
+          <label>Move vertically <output id="offset-y-value" for="offset-y">Centre</output><input id="offset-y" type="range" min="-1" max="1" value="0" step="0.01"></label>
+          <button id="reset-crop" class="reset-crop" type="button">Reset crop</button>
+        </div>
+
+        <div class="construction-controls">
+          <div class="method-picker" role="group" aria-label="Construction method">
+            <button class="method active" type="button" data-method="image" aria-pressed="true">Image fragments</button>
+            <button class="method" type="button" data-method="farris" aria-pressed="false">Farris fields</button>
+          </div>
+          <button id="swap-orientation" class="swap-orientation" type="button" aria-pressed="false">Swap horizontal and vertical variants</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="types" aria-label="Choose a hidden band behaviour" id="types"></nav>
+
+    <section class="stage">
+      <div class="pattern-frame">
+        <canvas id="pattern" role="img" aria-labelledby="visible-name" aria-describedby="description method-description"></canvas>
+        <div class="mirror mirror-h mirror-h-a" aria-hidden="true"></div>
+        <div class="mirror mirror-h mirror-h-b" aria-hidden="true"></div>
+        <div class="mirror mirror-v mirror-v-a" aria-hidden="true"></div>
+        <div class="mirror mirror-v mirror-v-b" aria-hidden="true"></div>
+        <div class="guide guide-h" aria-hidden="true"></div>
+        <div class="guide guide-v" aria-hidden="true"></div>
+        <span class="guide-label guide-h-label" aria-hidden="true">horizontal sample</span>
+        <span class="guide-label guide-v-label" aria-hidden="true">vertical sample</span>
+      </div>
+
+      <aside class="story">
+        <p class="step">LOOK INSIDE THE BANDS</p>
+        <h2 id="visible-name" aria-live="polite"></h2>
+        <p class="band-intro">Each outline marks one repeating strip, called a band. Solid lines mark mirrors that preserve the complete wallpaper.</p>
+        <div class="band-description" id="description"></div>
+        <p class="technical" id="technical-name"></p>
+        <p class="technical-key"><span>p1m1: no extra centreline match</span><span>p2mm: direct centreline mirror</span><span>p2mg: centreline glide mirror</span></p>
+
+        <div class="symmetry-primer">
+          <p><strong>Direct mirror.</strong> Reflect the band across its centreline. Matching details stay at the same position along the band.</p>
+          <p><strong>Glide mirror.</strong> Reflect the band, then slide by half one repeat. Matching details become mirrored and staggered.</p>
+          <p><strong>Local symmetry.</strong> The match works inside every parallel copy of one band. It may fail across the complete wallpaper.</p>
+          <p><strong>Folded wave.</strong> Farris mirrors each numerical wave into half its repeat. This creates building blocks with controlled reflection behaviour.</p>
+        </div>
+
+        <p class="paper-links">Read the sources: <a href="https://archive.bridgesmathart.org/2024/bridges2024-211.html" target="_blank" rel="noopener noreferrer">Quinlan’s classification</a> · <a href="https://archive.bridgesmathart.org/2026/bridges2026-309.html" target="_blank" rel="noopener noreferrer">Farris’s construction</a></p>
+
+        <div class="method-summary">
+          <strong id="method-label"></strong>
+          <p id="method-description"></p>
+          <p class="caveat">The selected rules are guaranteed. A symmetrical source or special wave strengths may add further matches.</p>
+        </div>
+
+        <div class="actions">
+          <label class="switch"><input id="guides" type="checkbox" checked><span aria-hidden="true"></span> Show symmetry structure</label>
+          <p class="structure-key"><span class="key-line"></span> Required wallpaper mirrors <span class="key-band"></span> Bands with possible extra matches</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <p>An independent browser demo by Ariel Elkin, based on research by Rachel Quinlan and Frank Farris.</p>
+      <p>Image mode is an adaptation. Field mode follows Farris’s folded-wave construction and uses image-derived colours.</p>
+    </footer>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

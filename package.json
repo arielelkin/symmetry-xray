@@ -1,0 +1,12 @@
+{
+  "name": "farris-symmetry-xray",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "An interactive guide to hidden band symmetries in cmm wallpaper patterns.",
+  "scripts": {
+    "test": "node tests/verify.mjs && node --check public/js/main.js && node --check public/js/ui.js && node --check public/js/renderer.js",
+    "build": "npm test"
+  }
+}

@@ -1,0 +1,91 @@
+@media (max-width: 850px) {
+  main {
+    width: min(calc(100% - 24px), 680px);
+  }
+
+  .masthead,
+  .source-panel,
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .samples {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .crop-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .crop-controls p {
+    grid-column: 1 / -1;
+  }
+
+  .construction-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .method-picker {
+    min-width: 0;
+  }
+
+  .types {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stage {
+    min-height: 0;
+  }
+
+  .pattern-frame {
+    min-height: 390px;
+  }
+
+  .story {
+    border-top: 1px solid var(--ink);
+    border-left: 0;
+  }
+
+  footer {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .masthead {
+    gap: 24px;
+    padding-top: 34px;
+  }
+
+  .samples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sample:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .crop-controls,
+  .types {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pattern-frame {
+    min-height: 320px;
+  }
+
+  .story {
+    padding: 26px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
