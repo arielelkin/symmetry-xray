@@ -99,6 +99,47 @@ Automated checks verify the complete wallpaper and every selected local band mat
 
 Special wave strengths can accidentally produce additional matches.
 
+## Farris laboratory
+
+Field mode includes a laboratory that exposes the construction in four stages.
+
+It first identifies the folded waves, then explains the rhythm filter used by the selected subtype.
+
+A slider combines the permitted wave pairs one at a time.
+
+Each chip identifies the wave shape and its horizontal and vertical rhythm counts.
+
+Three focused studies extend the six-type comparison.
+
+### Colour reversal
+
+The colour-reversal study uses a verified Type 3 field and a fixed paired palette.
+
+Reflecting its selected band exchanges the two palette sides around a neutral middle colour.
+
+The underlying field value changes sign, so this is not an ordinary mirror match.
+
+This preset intentionally ignores the uploaded image.
+
+The demo does not attempt to classify every possible colour-reversing subtype.
+
+### Finer local mirrors
+
+Two Type 3 studies create direct mirrors inside bands half and one quarter of the usual width.
+
+Dashed red lines mark the smaller local mirrors without presenting them as complete-wallpaper mirrors.
+
+The two scales demonstrate Farris's open-ended nesting phenomenon without suggesting a final depth.
+
+### Direct study links
+
+Field studies can be opened directly with query parameters.
+
+- `?method=farris&type=4` opens the ordinary Type 4 field.
+- `?study=reversal` opens colour reversal.
+- `?study=nested-half` opens half-width mirrors.
+- `?study=nested-quarter` opens quarter-width mirrors.
+
 ## Papers and scope
 
 The demo combines ideas from two papers:
@@ -110,7 +151,9 @@ Quinlan supplies the six-type classification and the distinction between local a
 
 Farris supplies the folded-wave construction and the restrictions used by field mode.
 
-The demo omits Quinlan’s origami process, Farris’s derivation, colour reversal, and finer nested symmetries.
+The demo omits Quinlan’s origami process.
+
+Its colour reversal and finer mirrors are bounded examples, not complete classifications.
 
 It does not illustrate [Quinlan’s 2026 origami-superposition paper](https://archive.bridgesmathart.org/2026/bridges2026-301.html).
 
@@ -141,7 +184,7 @@ The browser runtime has no framework, package dependency, server function, or ex
 From this project directory, serve the public folder:
 
 ```sh
-python3 -m http.server 8080 --directory public
+python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
 Open <http://localhost:8080/>.

@@ -64,6 +64,41 @@
 
     <nav class="types" aria-label="Choose a hidden band behaviour" id="types"></nav>
 
+    <section class="farris-lab" id="farris-lab" aria-labelledby="farris-lab-title" hidden>
+      <div class="lab-heading">
+        <div>
+          <p class="step">BUILD THE FIELD</p>
+          <h2 id="farris-lab-title">Farris laboratory</h2>
+        </div>
+        <p>Each field adds folded horizontal and vertical waves. Allowed rhythms force the selected band behaviour; wave strengths change appearance.</p>
+      </div>
+
+      <div class="study-picker" role="group" aria-label="Field study">
+        <button class="study active" type="button" data-study="standard" aria-pressed="true">Six-type field</button>
+        <button class="study" type="button" data-study="reversal" aria-pressed="false">Colour reversal</button>
+        <button class="study" type="button" data-study="nested-half" aria-pressed="false">Half-width mirrors</button>
+        <button class="study" type="button" data-study="nested-quarter" aria-pressed="false">Quarter-width mirrors</button>
+      </div>
+
+      <div class="lab-body">
+        <div class="derivation-steps" aria-label="Construction stages">
+          <article><span>1</span><strong>Fold</strong><p>Mirror each repeating wave into half its interval.</p></article>
+          <article><span>2</span><strong>Filter</strong><p id="rhythm-description"></p></article>
+          <article><span>3</span><strong>Combine</strong><p>Add permitted wave pairs one at a time.</p></article>
+          <article><span>4</span><strong>Colour</strong><p id="colour-description"></p></article>
+        </div>
+
+        <div class="wave-builder">
+          <div class="wave-control">
+            <label for="term-count">Waves combined <output id="term-count-value" for="term-count"></output></label>
+            <input id="term-count" type="range" min="1" max="10" value="10" step="1">
+            <p id="study-description"></p>
+          </div>
+          <div class="term-list" id="term-list" aria-label="Folded waves in the current field"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="stage">
       <div class="pattern-frame">
         <canvas id="pattern" role="img" aria-labelledby="visible-name" aria-describedby="description method-description"></canvas>
@@ -75,6 +110,8 @@
         <div class="guide guide-v" aria-hidden="true"></div>
         <span class="guide-label guide-h-label" aria-hidden="true">horizontal sample</span>
         <span class="guide-label guide-v-label" aria-hidden="true">vertical sample</span>
+        <div class="study-lines" id="study-lines" aria-hidden="true"></div>
+        <span class="study-line-label" id="study-line-label" aria-hidden="true"></span>
       </div>
 
       <aside class="story">

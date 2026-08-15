@@ -12,11 +12,15 @@ import {
   TYPE_GENERATORS
 } from "../public/js/symmetry.js";
 import {
+  COLOUR_REVERSAL_PALETTE,
+  FIELD_STUDIES,
   makeFarrisTerms,
   modulatedFarrisAmount,
   sampleFarrisBasis,
   sampleFarrisField,
-  termFollowsFarrisRecipe
+  studyTransform,
+  termFollowsFarrisRecipe,
+  termFollowsStudy
 } from "../public/js/farris.js";
 import {
   colourAt,
@@ -43,6 +47,10 @@ assert.deepEqual(TYPES.map(type => [type.horizontal[0], type.vertical[0]]), [
   ["none", "none"], ["none", "fold"], ["none", "glide"],
   ["fold", "fold"], ["fold", "glide"], ["glide", "glide"]
 ]);
+assert.deepEqual(Object.keys(FIELD_STUDIES), [
+  "standard", "reversal", "nested-half", "nested-quarter"
+]);
+assert.equal(COLOUR_REVERSAL_PALETTE.length, 3);
 
 for (const swapped of [false, true]) {
   for (const type of TYPES) {
@@ -130,6 +138,58 @@ function maximumFieldDifference(terms, operation) {
   return difference;
 }
 
+for (const study of ["reversal", "nested-half", "nested-quarter"]) {
+  for (const swapped of [false, true]) {
+    const terms = makeFarrisTerms(3, swapped, study);
+    assert.ok(terms.length >= 4, `${study} has enough terms`);
+    assert.deepEqual(terms, makeFarrisTerms(3, swapped, study), `${study} is deterministic`);
+    assert.ok(
+      terms.every(term => termFollowsFarrisRecipe(3, term, swapped)),
+      `${study} retains Type 3 rules`
+    );
+    assert.ok(
+      terms.every(term => termFollowsStudy(term, study, swapped)),
+      `${study} follows its finer restrictions`
+    );
+
+    for (const generator of CMM_GENERATORS) {
+      let difference = 0;
+      for (let index = 0; index < 40; index++) {
+        const point = [.037 + index * .043, .061 + index * .029];
+        difference = Math.max(difference, fieldDifference(terms, point, generator(point)));
+      }
+      assert.ok(difference < tolerance, `${study} lost complete wallpaper symmetry`);
+    }
+
+    for (const operation of generatorsForType(3, swapped)) {
+      assert.ok(
+        maximumFieldDifference(terms, operation) < tolerance,
+        `${study} lost the Type 3 glide`
+      );
+    }
+
+    const span = study === "reversal" ? .5 : study === "nested-half" ? .25 : .125;
+    let matchingDifference = 0;
+    let reversingDifference = 0;
+    for (let index = 0; index < 60; index++) {
+      const across = .005 + (span - .01) * index / 59;
+      const along = .037 + index * .029;
+      const point = swapped ? [along, across] : [across, along];
+      const transformed = studyTransform(study, point, swapped);
+      const first = sampleFarrisField(terms, point[0], point[1]);
+      const second = sampleFarrisField(terms, transformed[0], transformed[1]);
+      matchingDifference = Math.max(matchingDifference, Math.abs(first - second));
+      reversingDifference = Math.max(reversingDifference, Math.abs(first + second));
+    }
+    if (study === "reversal") {
+      assert.ok(reversingDifference < tolerance, "colour reversal negates the field");
+      assert.ok(matchingDifference > separation, "colour reversal is not an ordinary mirror");
+    } else {
+      assert.ok(matchingDifference < tolerance, `${study} preserves its smaller mirror`);
+    }
+  }
+}
+
 for (const swapped of [false, true]) {
   for (let type = 1; type <= 6; type++) {
     const terms = makeFarrisTerms(type, swapped);
@@ -189,6 +249,7 @@ assert.equal(sourcePosition(mockSource, 0, 0, crop), 0);
 assert.deepEqual(colourAt(mockSource, 1, 1, crop), [120, 130, 140]);
 assert.equal(imagePalette(mockSource, crop).length, 7);
 assert.deepEqual(paletteColour([[0, 0, 0], [100, 100, 100]], .5), [50, 50, 50]);
+assert.deepEqual(paletteColour(COLOUR_REVERSAL_PALETTE, .5), COLOUR_REVERSAL_PALETTE[1]);
 
 const html = await readFile(new URL("index.html", publicRoot), "utf8");
 const localReferences = Array.from(html.matchAll(/(?:href|src)="([^"]+)"/g), match => match[1])
@@ -196,6 +257,9 @@ const localReferences = Array.from(html.matchAll(/(?:href|src)="([^"]+)"/g), mat
 await Promise.all(localReferences.map(reference => access(new URL(reference, publicRoot))));
 assert.match(html, /Quinlan’s classification/);
 assert.match(html, /Farris’s construction/);
+assert.match(html, /Farris laboratory/);
+assert.match(html, /data-study="reversal"/);
+assert.match(html, /data-study="nested-quarter"/);
 assert.match(html, /js\/main\.js/);
 
 const netlifyConfiguration = await readFile(new URL("netlify.toml", projectRoot), "utf8");

@@ -107,9 +107,59 @@
 .mirror-h-a { top: 25%; }
 .mirror-h-b { top: 75%; }
 
+.study-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.study-line {
+  position: absolute;
+  border-color: var(--accent);
+  opacity: .95;
+}
+
+.study-line.vertical {
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--accent);
+}
+
+.study-line.horizontal {
+  right: 0;
+  left: 0;
+  border-top: 2px dashed var(--accent);
+}
+
+.study-line.reversal {
+  border-color: #ffe2c9;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, .65));
+}
+
+.study-line-label {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  padding: 4px 7px;
+  color: white;
+  background: var(--accent);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.study-line-label.visible {
+  display: block;
+}
+
 .pattern-frame.no-guides .guide,
 .pattern-frame.no-guides .guide-label,
-.pattern-frame.no-guides .mirror {
+.pattern-frame.no-guides .mirror,
+.pattern-frame.no-guides .study-lines,
+.pattern-frame.no-guides .study-line-label {
   opacity: 0;
 }
 

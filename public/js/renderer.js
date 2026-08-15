@@ -1,5 +1,6 @@
 import { sourcePoint } from "./symmetry.js";
 import {
+  COLOUR_REVERSAL_PALETTE,
   makeFarrisTerms,
   modulatedFarrisAmount,
   sampleFarrisBasis
@@ -20,8 +21,8 @@ export function createPatternRenderer() {
   const fieldBasisCache = new Map();
   let tilesDirty = true;
 
-  function cacheKey(type, swapped) {
-    return `${type}:${swapped ? "swapped" : "standard"}`;
+  function cacheKey(type, swapped, study = "standard") {
+    return `${type}:${swapped ? "swapped" : "standard"}:${study}`;
   }
 
   function coordinatesForType(type, swapped) {
@@ -45,10 +46,10 @@ export function createPatternRenderer() {
     return coordinates;
   }
 
-  function basisForType(type, swapped) {
-    const key = cacheKey(type, swapped);
+  function basisForType(type, swapped, study = "standard") {
+    const key = cacheKey(type, swapped, study);
     if (fieldBasisCache.has(key)) return fieldBasisCache.get(key);
-    const terms = makeFarrisTerms(type, swapped);
+    const terms = makeFarrisTerms(type, swapped, study);
     const bases = terms.map(() => new Float32Array(TILE_SIZE * TILE_SIZE));
     for (let y = 0; y < TILE_SIZE; y++) {
       for (let x = 0; x < TILE_SIZE; x++) {
@@ -67,7 +68,8 @@ export function createPatternRenderer() {
     return basis;
   }
 
-  function farrisAmounts(state, terms, crop, type) {
+  function farrisAmounts(state, terms, crop, type, study) {
+    if (study !== "standard") return terms.map(term => term.amount);
     return terms.map((term, index) => {
       const u = (index * .61803398875 + type * .137) % 1;
       const v = (index * .41421356237 + type * .193) % 1;
@@ -76,32 +78,46 @@ export function createPatternRenderer() {
     });
   }
 
-  function valuesForType(state, type, crop) {
-    const { terms, bases } = basisForType(type, state.swapped);
-    const amounts = farrisAmounts(state, terms, crop, type);
+  function valuesForType(state, type, crop, study, termCount) {
+    const { terms, bases } = basisForType(type, state.swapped, study);
+    const amounts = farrisAmounts(state, terms, crop, type, study);
+    const visibleTerms = Math.max(1, Math.min(termCount, terms.length));
     const values = new Float32Array(TILE_SIZE * TILE_SIZE);
     let minimum = Infinity;
     let maximum = -Infinity;
     for (let position = 0; position < values.length; position++) {
       let value = 0;
-      for (let index = 0; index < terms.length; index++) {
+      for (let index = 0; index < visibleTerms; index++) {
         value += amounts[index] * bases[index][position];
       }
       values[position] = value;
       minimum = Math.min(minimum, value);
       maximum = Math.max(maximum, value);
     }
-    const range = Math.max(.0001, maximum - minimum);
-    for (let position = 0; position < values.length; position++) {
-      values[position] = (values[position] - minimum) / range;
+    if (study === "reversal") {
+      const magnitude = Math.max(.0001, Math.abs(minimum), Math.abs(maximum));
+      for (let position = 0; position < values.length; position++) {
+        values[position] = .5 + .5 * values[position] / magnitude;
+      }
+    } else {
+      const range = Math.max(.0001, maximum - minimum);
+      for (let position = 0; position < values.length; position++) {
+        values[position] = (values[position] - minimum) / range;
+      }
     }
     return values;
   }
 
   function rebuildTiles(state) {
     const crop = cropSettings(state.source, state);
-    const palette = state.method === "farris" ? imagePalette(state.source, crop) : null;
     for (let type = 1; type <= 6; type++) {
+      const selectedStudy = type === state.type ? state.study : "standard";
+      const visibleTermCount = type === state.type ? state.termCount : Infinity;
+      const palette = state.method === "farris"
+        ? selectedStudy === "reversal"
+          ? COLOUR_REVERSAL_PALETTE
+          : imagePalette(state.source, crop)
+        : null;
       const tile = patternTiles[type];
       tile.width = TILE_SIZE;
       tile.height = TILE_SIZE;
@@ -111,7 +127,7 @@ export function createPatternRenderer() {
         ? coordinatesForType(type, state.swapped)
         : null;
       const values = state.method === "farris"
-        ? valuesForType(state, type, crop)
+        ? valuesForType(state, type, crop, selectedStudy, visibleTermCount)
         : null;
 
       for (let position = 0; position < TILE_SIZE * TILE_SIZE; position++) {

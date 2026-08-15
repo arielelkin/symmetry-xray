@@ -5,8 +5,15 @@
 
   .masthead,
   .source-panel,
+  .lab-heading,
+  .lab-body,
   .stage {
     grid-template-columns: 1fr;
+  }
+
+  .derivation-steps {
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
   }
 
   .samples {
@@ -70,6 +77,26 @@
   .crop-controls,
   .types {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .study-picker,
+  .derivation-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .study:nth-child(3),
+  .derivation-steps article:nth-child(3) {
+    border-left: 0;
+  }
+
+  .study:nth-child(n+3) {
+    border-top: 1px solid var(--ink);
+  }
+
+  .derivation-steps article:nth-child(n+3) {
+    margin-top: 12px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
   }
 
   .pattern-frame {

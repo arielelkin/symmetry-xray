@@ -220,3 +220,162 @@
   font-size: 12px;
   font-weight: 700;
 }
+
+.farris-lab {
+  margin-bottom: 22px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+}
+
+.lab-heading {
+  display: grid;
+  grid-template-columns: minmax(220px, .65fr) minmax(300px, 1.35fr);
+  align-items: end;
+  gap: 30px;
+  padding: 24px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.lab-heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 31px;
+  font-weight: 400;
+}
+
+.lab-heading > p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.study-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--ink);
+}
+
+.study {
+  min-width: 0;
+  padding: 12px 10px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.study + .study {
+  border-left: 1px solid var(--ink);
+}
+
+.study.active {
+  color: white;
+  background: var(--blue);
+}
+
+.lab-body {
+  display: grid;
+  grid-template-columns: minmax(380px, 1.15fr) minmax(320px, .85fr);
+}
+
+.derivation-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+  padding: 20px;
+  border-right: 1px solid var(--ink);
+}
+
+.derivation-steps article {
+  min-width: 0;
+  padding: 8px 14px;
+  border-left: 1px solid var(--line);
+}
+
+.derivation-steps article:first-child {
+  border-left: 0;
+}
+
+.derivation-steps span {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.derivation-steps strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.derivation-steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.wave-builder {
+  min-width: 0;
+  padding: 20px 24px;
+}
+
+.wave-control label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.wave-control output {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.wave-control input {
+  width: 100%;
+  margin-top: 9px;
+  accent-color: var(--blue);
+}
+
+.wave-control p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.term-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.term-chip {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: transparent;
+  font-size: 9px;
+  line-height: 1.2;
+  opacity: .5;
+}
+
+.term-chip.active {
+  border-color: var(--blue);
+  color: var(--ink);
+  background: #e8f0ef;
+  opacity: 1;
+}

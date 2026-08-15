@@ -10,6 +10,56 @@ export const FARRIS_RECIPES = {
   6: { s: { n: 0, m: 0 }, c: { n: 0, m: 0 } }
 };
 
+export const FIELD_STUDIES = {
+  standard: {
+    label: "Six-type field",
+    description: "Use the selected subtype’s allowed wave rhythms. Reveal the construction by combining its folded waves one at a time."
+  },
+  reversal: {
+    label: "Colour reversal",
+    description: "A Type 3 field where the direct band mirror exchanges a fixed paired palette instead of preserving each colour. This preset does not use the uploaded image."
+  },
+  "nested-half": {
+    label: "Half-width mirrors",
+    description: "A Type 3 field with extra mirrors inside bands half the usual width. The smaller mirrors are local, not new wallpaper mirrors."
+  },
+  "nested-quarter": {
+    label: "Quarter-width mirrors",
+    description: "A Type 3 field with extra mirrors inside bands one quarter of the usual width. This bounded example does not imply a final nesting depth."
+  }
+};
+
+export const COLOUR_REVERSAL_PALETTE = [
+  [24, 82, 99],
+  [205, 220, 216],
+  [250, 246, 235]
+];
+
+const STUDY_TERMS = {
+  reversal: [
+    { kind: "ss", n: 4, m: 2, amount: 1 },
+    { kind: "ss", n: 12, m: 4, amount: .36 },
+    { kind: "ss", n: 8, m: 6, amount: -.22 },
+    { kind: "ss", n: 20, m: 2, amount: .15 }
+  ],
+  "nested-half": [
+    { kind: "ss", n: 4, m: 2, amount: 1 },
+    { kind: "ss", n: 12, m: 4, amount: .3 },
+    { kind: "ss", n: 20, m: 6, amount: -.18 },
+    { kind: "cc", n: 8, m: 2, amount: .55 },
+    { kind: "cc", n: 16, m: 4, amount: -.24 },
+    { kind: "cc", n: 24, m: 6, amount: .15 }
+  ],
+  "nested-quarter": [
+    { kind: "ss", n: 8, m: 2, amount: 1 },
+    { kind: "ss", n: 24, m: 4, amount: .3 },
+    { kind: "ss", n: 40, m: 6, amount: -.18 },
+    { kind: "cc", n: 16, m: 2, amount: .55 },
+    { kind: "cc", n: 32, m: 4, amount: -.24 },
+    { kind: "cc", n: 48, m: 6, amount: .15 }
+  ]
+};
+
 function randomGenerator(seed) {
   return function random() {
     let value = seed += 0x6D2B79F5;
@@ -25,7 +75,15 @@ function frequencyChoices(parity) {
   return [2, 4, 6, 8, 10, 12];
 }
 
-export function makeFarrisTerms(type, swapped = false) {
+export function makeFarrisTerms(type, swapped = false, study = "standard") {
+  if (study !== "standard") {
+    if (!STUDY_TERMS[study]) throw new Error(`Unknown Farris study: ${study}`);
+    return STUDY_TERMS[study].map(term => {
+      const copy = { ...term };
+      if (swapped) [copy.n, copy.m] = [copy.m, copy.n];
+      return copy;
+    });
+  }
   if (type === 1) {
     return [
       { kind: "sc", n: 1, m: 0, amount: 1 },
@@ -51,6 +109,35 @@ export function makeFarrisTerms(type, swapped = false) {
     }
   }
   return terms;
+}
+
+export function studyTransform(study, point, swapped = false) {
+  const [u, v] = point;
+  let span;
+  if (study === "reversal") span = .5;
+  if (study === "nested-half") span = .25;
+  if (study === "nested-quarter") span = .125;
+  if (!span) return [u, v];
+  return swapped ? [u, span - v] : [span - u, v];
+}
+
+export function termFollowsStudy(term, study, swapped = false) {
+  let { n, m } = term;
+  let kind = term.kind;
+  if (swapped) {
+    [n, m] = [m, n];
+    kind = `${kind[1]}${kind[0]}`;
+  }
+  const normalized = { ...term, kind, n, m };
+  if (!termFollowsFarrisRecipe(3, normalized)) return false;
+  if (study === "reversal") return kind === "ss";
+  if (study === "nested-half") {
+    return kind === "ss" ? (n / 4) % 2 === 1 : kind === "cc" && (n / 4) % 2 === 0;
+  }
+  if (study === "nested-quarter") {
+    return kind === "ss" ? (n / 8) % 2 === 1 : kind === "cc" && (n / 8) % 2 === 0;
+  }
+  return study === "standard";
 }
 
 export function termFollowsFarrisRecipe(type, term, swapped = false) {
